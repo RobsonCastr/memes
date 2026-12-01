@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUNG TUNG SAHUR 67 | Portfólio Oficial & Aura Farm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos customizados para efeitos neon, tremidas e animações de meme */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #09090f;
+      color: #f8fafc;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.18) 0%, transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(34, 211, 238, 0.18) 0%, transparent 35%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .font-gamer {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    @keyframes sahur-bounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.06) rotate(-2deg); }
+      50% { transform: scale(0.97) rotate(2deg); }
+      75% { transform: scale(1.04) rotate(-1deg); }
+    }
+
+    @keyframes shake-hard {
+      0% { transform: translate(1px, 1px) rotate(0deg); }
+      20% { transform: translate(-3px, -2px) rotate(-1deg); }
+      40% { transform: translate(3px, 2px) rotate(1deg); }
+      60% { transform: translate(-3px, 1px) rotate(0deg); }
+      80% { transform: translate(2px, -1px) rotate(1deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+
+    @keyframes float-up {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.7) rotate(var(--rot, 0deg));
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-180px) scale(1.3) rotate(var(--rot-end, 15deg));
+      }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(236, 72, 153, 0.6), 0 0 45px rgba(168, 85, 247, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 35px rgba(34, 211, 238, 0.9), 0 0 70px rgba(236, 72, 153, 0.7);
+      }
+    }
+
+    .animate-sahur {
+      animation: sahur-bounce 2.2s infinite ease-in-out;
+    }
+
+    .shake-screen {
+      animation: shake-hard 0.35s ease-in-out;
+    }
+
+    .btn-67-glow {
+      animation: pulse-glow 2s infinite alternate;
+    }
+
+    .meme-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-weight: 900;
+      user-select: none;
+      animation: float-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .glass-card {
+      background: rgba(20, 20, 32, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-fuchsia-500 selection:text-white">
+
+  <!-- Barra Superior de Status / Aura Meter -->
+  <header class="sticky top-0 z-40 glass-card border-b border-fuchsia-500/30 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl sm:text-3xl animate-bounce">🥁</span>
+        <div>
+          <span class="font-gamer font-bold text-lg sm:text-xl tracking-wider bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-yellow-300 bg-clip-text text-transparent">
+            TUNG TUNG SAHUR // 67
+          </span>
+          <p class="text-[11px] text-slate-400 uppercase tracking-widest">Dev • Pro Player • Aura Farmer</p>
+        </div>
+      </div>
+
+      <!-- Medidor de Aura em Tempo Real -->
+      <div class="flex items-center gap-3 bg-slate-900/90 border border-amber-400/40 rounded-2xl px-4 py-1.5 shadow-lg shadow-amber-500/10">
+        <span class="text-xl" title="Galo da Aura">🐓</span>
+        <div class="text-left">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Nível de Aura</div>
+          <div id="aura-display" class="font-gamer font-bold text-sm sm:text-base text-white">+9.999 AURA</div>
+        </div>
+        <button id="sound-toggle" class="ml-2 p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-300 border border-cyan-500/30 transition" title="Ativar/Desativar Som">
+          🔊 Som ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="main-container" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- HERO SECTION + BOTÃO SUPREMO FAZER 67 -->
+    <section class="relative rounded-3xl glass-card p-6 sm:p-10 md:p-12 border-2 border-fuchsia-500/40 overflow-hidden text-center shadow-2xl">
+      <!-- Brilho decorativo de fundo -->
+      <div class="absolute -top-24 -left-24 w-64 h-64 bg-fuchsia-600/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-cyan-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200 text-xs sm:text-sm font-bold tracking-wide uppercase">
+          <span>🪵 TUNG TUNG TUNG SAHUR</span>
+          <span>•</span>
+          <span>MODO 67 ATIVADO</span>
+        </div>
+
+        <h1 class="font-gamer text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-none">
+          <span class="block text-white">EU FAÇO CÓDIGO,</span>
+          <span class="block mt-2 bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-amber-300 bg-clip-text text-transparent animate-sahur">
+            VICTORY ROYALE &amp; 67!
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Bem-vindo ao meu portfólio oficial. Aqui a gente programa de madrugada ao som de <strong class="text-amber-300">Tung Tung Sahur</strong>, manda o <strong class="text-cyan-300">Eneladinho</strong>, farma aura máxima segurando o galo e spamma <strong class="text-fuchsia-400">67</strong> sem parar.
+        </p>
+
+        <!-- ÁREA DO BOTÃO GIGANTE FAZER 67 -->
+        <div class="pt-4 pb-2 flex flex-col items-center justify-center gap-4">
+          <button
+            id="btn-fazer-67"
+            class="btn-67-glow group relative inline-flex items-center justify-center gap-3 px-10 sm:px-14 py-5 sm:py-6 rounded-3xl bg-gradient-to-r from-fuchsia-600 via-purple-600 to-cyan-500 hover:from-fuchsia-500 hover:to-cyan-400 active:scale-95 text-white font-gamer font-black text-2xl sm:text-4xl tracking-wider uppercase transition-all duration-150 cursor-pointer border-2 border-white/30 shadow-2xl"
+          >
+            <span class="group-hover:rotate-12 transition-transform">🤲</span>
+            <span>FAZER 67</span>
+            <span class="group-hover:-rotate-12 transition-transform">🔥</span>
+          </button>
+
+          <!-- Contador + Último Meme Disparado -->
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-sm">
+            <div class="px-4 py-2 rounded-2xl bg-slate-900/90 border border-slate-700/80 font-bold text-slate-200">
+              Total de 67 feitos: <span id="counter-67" class="font-gamer text-xl text-cyan-400 ml-1">0</span>
+            </div>
+            <div id="meme-banner" class="px-4 py-2 rounded-2xl bg-amber-500/15 border border-amber-400/40 font-bold text-amber-300 min-w-[220px]">
+              Clique no botão para farmar 67!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE MIM & MEMES FAVORITOS -->
+    <section class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-gamer text-2xl sm:text-4xl font-bold text-white flex items-center gap-3">
+            <span>🧬</span> SOBRE MIM &amp; LORE
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-1">Os pilares fundamentais da minha existência digital.</p>
+        </div>
+        <span class="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-500/30 px-3 py-1 rounded-xl w-fit">
+          status: farmando_aura.exe
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Card 1: Farmando Aura com o Galo na Mão -->
+        <div class="glass-card rounded-3xl p-6 border border-amber-500/30 hover:border-amber-400 transition group relative overflow-hidden">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <!-- Ilustração SVG estilizada do Cara Farmando Aura com o Galo -->
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Óculos Juliette / Aura -->
+                  <circle cx="32" cy="20" r="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+                  <rect x="23" y="17" width="8" height="4" rx="1" fill="#22d3ee"/>
+                  <rect x="33" y="17" width="8" height="4" rx="1" fill="#22d3ee"/>
+                  <!-- Corpo -->
+                  <path d="M18 52C18 41 24 34 32 34C40 34 46 41 46 52" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+                  <!-- Galo na mão -->
+                  <circle cx="48" cy="38" r="7" fill="#f8fafc"/>
+                  <path d="M46 31C46 28 50 28 50 31" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M54 38L58 39L54 41Z" fill="#f59e0b"/>
+                </svg>
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Meme Supremo #01</span>
+                <h3 class="font-gamer text-xl font-bold text-white">Aura Farming com o Galo</h3>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-extrabold">+∞ AURA</span>
+          </div>
+
+          <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+            Inspirado na lenda suprema do cara parado com postura inabalável segurando um galo na mão como se fosse o protagonista do universo. Não precisa falar nada — só a presença já farma <strong class="text-amber-300">+10.000 de aura</strong> por segundo.
+          </p>
+
+          <!-- Barra de Aura Interativa -->
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-400">Medidor de Postura &amp; Galo</span>
+              <span id="aura-percent" class="text-amber-300">100% SIGMA AURA</span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+              <div id="aura-bar" class="h-full bg-gradient-to-r from-amber-500 via-yellow-300 to-cyan-400 rounded-full transition-all duration-300" style="width: 100%"></div>
+            </div>
+            <button id="btn-farm-aura" class="mt-3 w-full py-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+              🐓 Segurar o Galo (+500 Aura)
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Eneladinho & Tung Tung Sahur -->
+        <div class="glass-card rounded-3xl p-6 border border-fuchsia-500/30 hover:border-fuchsia-400 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-purple-600/20 border border-fuchsia-400/40 flex items-center justify-center text-3xl shrink-0">
+                  ⚡🪵
+                </div>
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-400">Lore &amp; Cultura</span>
+                  <h3 class="font-gamer text-xl font-bold text-white">Eneladinho &amp; Sahur</h3>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 text-xs font-extrabold">BRAINROT VIP</span>
+            </div>
+
+            <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+              Fã oficial do <strong class="text-fuchsia-300">Eneladinho</strong> e da batida lendária do <strong class="text-cyan-300">Tung Tung Tung Sahur</strong> às 3 da manhã. Quando o sono bate no meio do código, o tambor do Sahur toca na mente e o foco volta instantaneamente.
+            </p>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+            <button onclick="triggerSingleMeme('TUNG TUNG TUNG SAHUR! 🪵🥁', '#f472b6')" class="px-3.5 py-2 rounded-2xl bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/40 text-xs font-bold text-fuchsia-200 transition cursor-pointer">
+              🥁 Tocar Tung Tung Sahur
+            </button>
+            <button onclick="triggerSingleMeme('ENELADINHO MODE ⚡😎', '#38bdf8')" class="px-3.5 py-2 rounded-2xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-xs font-bold text-cyan-200 transition cursor-pointer">
+              ⚡ Invocar Eneladinho
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Fortnite Pro & Builds -->
+        <div class="glass-card rounded-3xl p-6 border border-cyan-500/30 hover:border-cyan-400 transition">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/40 flex items-center justify-center text-3xl shrink-0">
+                🎮🏆
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Gaming</span>
+                <h3 class="font-gamer text-xl font-bold text-white">Fortnite &amp; Victory Royale</h3>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-cyan-500/20 text-cyan-300 text-xs font-extrabold">CRANKING 90s</span>
+          </div>
+
+          <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+            No lobby ou na box fight, a construção é mais rápida que a luz. Seja fazendo 90 graus, editando parede no milissegundo ou mandando emote depois de garantir a <strong class="text-cyan-300">Victory Royale #1</strong>, o foco é sempre amassar na partida.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
+            <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700">🧱 Box Fight</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700">👑 Victory Royale</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700">💃 Emote Pós-Win</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Programação & Dev -->
+        <div class="glass-card rounded-3xl p-6 border border-emerald-500/30 hover:border-emerald-400 transition">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-400/40 flex items-center justify-center text-3xl shrink-0">
+                💻🚀
+              </div>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Tech &amp; Código</span>
+                <h3 class="font-gamer text-xl font-bold text-white">Programação Criativa</h3>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">FULL STACK</span>
+          </div>
+
+          <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+            Transformando café, memes e linhas de código em sites, jogos e aplicações interativas. Se tem bug, a gente resolve no debug; se está sem graça, a gente coloca efeito neon e um botão de <strong class="text-emerald-300">67</strong>.
+          </p>
+
+          <div class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-300">
+            <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700">HTML / CSS / JS</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700">Python</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-700">Web Audio &amp; Games</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE PROJETOS / SKILLS TEMÁTICOS -->
+    <section class="space-y-6">
+      <div>
+        <h2 class="font-gamer text-2xl sm:text-4xl font-bold text-white flex items-center gap-3">
+          <span>🛠️</span> PROJETOS &amp; HABILIDADES
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-1">Algumas das minhas criações e especialidades no código e nos games.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Projeto 1 -->
+        <article class="glass-card rounded-3xl p-6 border border-white/10 hover:border-cyan-400/50 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-2xl mb-4">
+              🧱
+            </div>
+            <h3 class="font-gamer text-xl font-bold text-white">Simulador de Edit &amp; Build</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Treinador de reflexo inspirado no Fortnite para aquecer os dedos antes das rankeds e garantir edits limpos sem errar nenhum quadrado.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-cyan-400 font-bold">JavaScript • Canvas</span>
+            <button onclick="triggerSingleMeme('EDIT MAIS RÁPIDO DO SERVER! 🧱⚡', '#22d3ee')" class="text-white hover:text-cyan-300 font-bold underline cursor-pointer">
+              Testar Vibe →
+            </button>
+          </div>
+        </article>
+
+        <!-- Projeto 2 -->
+        <article class="glass-card rounded-3xl p-6 border border-white/10 hover:border-amber-400/50 transition flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl mb-4">
+              🐓
+            </div>
+            <h3 class="font-gamer text-xl font-bold text-white">Calculadora de Aura 67</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Algoritmo avançado que mede sua postura segurando um galo e multiplica seus pontos de carisma toda vez que você manda o gesto do 67.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-amber-400 font-bold">Aura Engine v6.7</span>
+            <button onclick="triggerSingleMeme('+67.000 AURA CONFIRMADA! 🐓🔥', '#fbbf24')" class="text-white hover:text-amber-300 font-bold underline cursor-pointer">
+              Calcular Aura →
+            </button>
+          </div>
+        </article>
+
+        <!-- Projeto 3 -->
+        <article class="glass-card rounded-3xl p-6 border border-white/10 hover:border-fuchsia-400/50 transition flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-fuchsia-500/20 text-fuchsia-300 flex items-center justify-center text-2xl mb-4">
+              🥁
+            </div>
+            <h3 class="font-gamer text-xl font-bold text-white">Despertador Tung Tung Sahur</h3>
+            <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Sintetizador de batidas de madeira e graves pesados para acordar qualquer programador que dormiu em cima do teclado compilando código.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-fuchsia-400 font-bold">Web Audio API</span>
+            <button onclick="playSahurBeat(); triggerSingleMeme('TUNG TUNG TUNG! ACORDA DEV! 🪵', '#e879f9')" class="text-white hover:text-fuchsia-300 font-bold underline cursor-pointer">
+              Ouvir Batida →
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-white/10 py-6 px-4 text-center text-xs sm:text-sm text-slate-400">
+    <p>Feito com muito código, Victory Royales e <span class="text-fuchsia-400 font-bold">67</span> • Tung Tung Sahur Edition 🪵🐓⚡</p>
+  </footer>
+
+  <script>
+    // Estado global da aplicação
+    let count67 = 0;
+    let auraPoints = 9999;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // Lista variada de memes e frases legais do 67, Sahur, Eneladinho, Fortnite e Aura
+    const memes67List = [
+      { text: "67!! 🤲🔥", color: "#22d3ee" },
+      { text: "SIX SEVEN!! 6️⃣7️⃣", color: "#f472b6" },
+      { text: "TUNG TUNG TUNG SAHUR 🪵🥁", color: "#fbbf24" },
+      { text: "+67.000 AURA FARMADA 🐓😎", color: "#a3e635" },
+      { text: "ENELADINHO APPROVES ⚡⚡", color: "#38bdf8" },
+      { text: "VICTORY ROYALE NO 67 👑🏆", color: "#c084fc" },
+      { text: "GALO NA MÃO = POSTURA MÁXIMA 🐓", color: "#fb923c" },
+      { text: "67 COMBO X10!! 💥", color: "#f43f5e" },
+      { text: "COMPILOU SEM ERRO! 67 💻✨", color: "#34d399" },
+      { text: "SAHUR DE MADRUGADA 🌙🪵", color: "#fde047" }
+    ];
+
+    const btn67 = document.getElementById("btn-fazer-67");
+    const counter67El = document.getElementById("counter-67");
+    const memeBannerEl = document.getElementById("meme-banner");
+    const auraDisplayEl = document.getElementById("aura-display");
+    const btnFarmAura = document.getElementById("btn-farm-aura");
+    const soundToggleBtn = document.getElementById("sound-toggle");
+    const mainContainer = document.getElementById("main-container");
+
+    // Inicializa Web Audio API sob demanda (após interação do usuário)
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    // Sintetiza o som rítmico "Tung Tung Sahur" + acorde futurista de 67
+    function playSahurBeat() {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+
+        // Três batidas graves estilo tambor/madeira ("Tung - Tung - Tung")
+        const hits = [0, 0.13, 0.26];
+        hits.forEach((offset, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          const startFreq = idx === 2 ? 190 : 150;
+          osc.frequency.setValueAtTime(startFreq, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(55, now + offset + 0.11);
+
+          gain.gain.setValueAtTime(0.45, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + offset + 0.12);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.12);
+        });
+
+        // Nota aguda brilhante no final ("67!")
+        const chime = audioCtx.createOscillator();
+        const chimeGain = audioCtx.createGain();
+        chime.type = "sine";
+        chime.frequency.setValueAtTime(587.33, now + 0.36); // Ré5
+        chime.frequency.setValueAtTime(880, now + 0.44);    // Lá5
+
+        chimeGain.gain.setValueAtTime(0.25, now + 0.36);
+        chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+
+        chime.connect(chimeGain);
+        chimeGain.connect(audioCtx.destination);
+        chime.start(now + 0.36);
+        chime.stop(now + 0.65);
+      } catch (e) {
+        // Ignora caso o navegador bloqueie áudio
+      }
+    }
+
+    // Cria partículas flutuantes de memes na tela
+    function spawnMemeParticles(amount = 8, originX = window.innerWidth / 2, originY = window.innerHeight / 2) {
+      for (let i = 0; i < amount; i++) {
+        const meme = memes67List[Math.floor(Math.random() * memes67List.length)];
+        const el = document.createElement("div");
+        el.className = "meme-particle text-base sm:text-xl md:text-2xl font-gamer";
+        el.textContent = meme.text;
+        el.style.color = meme.color;
+
+        // Posição espalhada ao redor do clique ou da tela
+        const offsetX = (Math.random() - 0.5) * Math.min(window.innerWidth * 0.8, 520);
+        const offsetY = (Math.random() - 0.5) * 140;
+        el.style.left = Math.max(16, Math.min(window.innerWidth - 180, originX + offsetX)) + "px";
+        el.style.top = Math.max(60, Math.min(window.innerHeight - 60, originY + offsetY)) + "px";
+
+        const rotStart = (Math.random() - 0.5) * 24;
+        const rotEnd = rotStart + (Math.random() - 0.5) * 35;
+        el.style.setProperty("--rot", `${rotStart}deg`);
+        el.style.setProperty("--rot-end", `${rotEnd}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+
+    // Dispara um meme específico
+    function triggerSingleMeme(text, color) {
+      playSahurBeat();
+      memeBannerEl.textContent = text;
+      memeBannerEl.style.color = color;
+      spawnMemeParticles(5, window.innerWidth / 2, window.innerHeight * 0.45);
+    }
+
+    // Atualiza exibição da Aura
+    function addAura(amount) {
+      auraPoints += amount;
+      auraDisplayEl.textContent = `+${auraPoints.toLocaleString("pt-BR")} AURA`;
+    }
+
+    // Evento principal do botão FAZER 67
+    btn67.addEventListener("click", (e) => {
+      count67++;
+      counter67El.textContent = count67;
+      addAura(670);
+
+      // Escolhe um meme destaque para o banner
+      const featured = memes67List[Math.floor(Math.random() * memes67List.length)];
+      memeBannerEl.textContent = featured.text;
+      memeBannerEl.style.color = featured.color;
+
+      // Efeito sonoro e tremor na tela
+      playSahurBeat();
+      mainContainer.classList.remove("shake-screen");
+      void mainContainer.offsetWidth; // força reflow para reiniciar animação
+      mainContainer.classList.add("shake-screen");
+
+      // Chuva de memes a partir da posição do botão
+      const rect = btn67.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      spawnMemeParticles(10, centerX, centerY);
+    });
+
+    // Botão extra de segurar o galo para farmar aura
+    btnFarmAura.addEventListener("click", (e) => {
+      addAura(500);
+      playSahurBeat();
+      const rect = btnFarmAura.getBoundingClientRect();
+      spawnMemeParticles(4, rect.left + rect.width / 2, rect.top);
+      memeBannerEl.textContent = "POSTURA DE GALO ATIVADA! +500 AURA 🐓🔥";
+      memeBannerEl.style.color = "#fbbf24";
+    });
+
+    // Alternar som
+    soundToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.textContent = soundEnabled ? "🔊 Som ON" : "🔇 Som OFF";
+      if (soundEnabled) playSahurBeat();
+    });
+  </script>
+</body>
+</html>
